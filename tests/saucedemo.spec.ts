@@ -42,8 +42,10 @@ test.describe('Sauce Demo — login e carrinho', () => {
     // abre o menu (botão de 3 risquinhos, no canto esquerdo)
     await page.locator('#react-burger-menu-btn').click();
 
-    // clica no link escrito "Logout"
-    await page.getByRole('link', { name: 'Logout' }).click();
+    // espera o menu abrir e clica em "Logout"
+    const botaoLogout = page.locator('#logout_sidebar_link');
+    await expect(botaoLogout).toBeVisible();
+    await botaoLogout.click();
 
     // voltou pra tela de login: o botão de entrar aparece de novo
     await expect(page.getByTestId('login-button')).toBeVisible();

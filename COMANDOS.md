@@ -56,6 +56,14 @@ git push
 ```
 Envia a caixa pro GitHub.
 
+## Parar o que está rodando no terminal
+
+```
+Ctrl + C
+```
+
+Para o comando que está aberto no terminal. Por exemplo, quando o relatório dos testes fica aberto esperando.
+
 ## Só na primeira vez num PC novo
 
 ```
