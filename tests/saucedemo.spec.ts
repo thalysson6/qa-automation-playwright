@@ -33,4 +33,19 @@ test.describe('Sauce Demo — login e carrinho', () => {
     await expect(contadorCarrinho).toBeVisible();
     await expect(contadorCarrinho).toHaveText('1');
   });
+
+  // Semana 3 — teste 4: sair da conta (logout)
+  test('logout volta para a tela de login', async ({ page }) => {
+    await fazerLogin(page, usuarioPadrao);
+    await expect(page).toHaveURL(/inventory\.html/);
+
+    // abre o menu (botão de 3 risquinhos, no canto esquerdo)
+    await page.locator('#react-burger-menu-btn').click();
+
+    // clica no link escrito "Logout"
+    await page.getByRole('link', { name: 'Logout' }).click();
+
+    // voltou pra tela de login: o botão de entrar aparece de novo
+    await expect(page.getByTestId('login-button')).toBeVisible();
+  });
 });
