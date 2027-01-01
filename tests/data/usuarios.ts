@@ -15,3 +15,9 @@ export const usuarioSenhaErrada: Usuario = {
   nome: 'standard_user',
   senha: 'senha_errada',
 };
+
+// Usuário que a loja bloqueou: mesmo com a senha certa, não entra.
+export const usuarioBloqueado: Usuario = {
+  nome: 'locked_out_user',
+  senha: 'secret_sauce',
+};

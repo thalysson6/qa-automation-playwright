@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { usuarioPadrao, usuarioSenhaErrada } from './data/usuarios';
+import { usuarioPadrao, usuarioSenhaErrada, usuarioBloqueado } from './data/usuarios';
 import { fazerLogin } from './helpers/login';
 
 // Sauce Demo (site público de treino) — login e carrinho
@@ -79,5 +79,15 @@ test.describe('Sauce Demo — login e carrinho', () => {
     // o primeiro produto da lista tem que ser o mais barato da loja
     const primeiroProduto = page.locator('.inventory_item_name').first();
     await expect(primeiroProduto).toHaveText('Sauce Labs Onesie');
+  });
+
+  // Semana 3 — teste 7: usuário bloqueado não entra, mesmo com a senha certa
+  test('usuário bloqueado mostra mensagem de bloqueio', async ({ page }) => {
+    await fazerLogin(page, usuarioBloqueado);
+
+    const erro = page.getByTestId('error');
+    await expect(erro).toBeVisible();
+    await expect(erro).toContainText('Sorry, this user has been locked out');
+    await expect(page).not.toHaveURL(/inventory\.html/);
   });
 });

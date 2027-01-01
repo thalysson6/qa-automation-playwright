@@ -13,6 +13,10 @@ Testes E2E no [Sauce Demo](https://www.saucedemo.com), site público feito para 
 | Login válido | Usuário padrão entra e vê a lista de produtos |
 | Login inválido | Senha errada mostra erro e não entra |
 | Adicionar ao carrinho | Item adicionado atualiza o contador do carrinho para 1 |
+| Logout | Sair da conta volta para a tela de login |
+| Remover do carrinho | Item removido faz o contador sumir |
+| Ordenar por preço | Menor preço mostra o item mais barato primeiro |
+| Usuário bloqueado | Usuário bloqueado não entra, mesmo com a senha certa |
 
 ## Como rodar
 
@@ -49,7 +53,7 @@ playwright.config.ts   # configuração (baseURL, navegador, relatório)
 ## Roadmap
 
 - [x] Semana 1 — ambiente, repositório e 3 primeiros testes
-- [ ] Semana 2 — TypeScript essencial e refatoração
+- [x] Semana 2 — TypeScript essencial e refatoração
 - [ ] Semana 3 — seletores e asserções (+4 testes)
 - [ ] Semana 4 — Page Objects e relatório
 - [ ] Semanas 5–8 — API (Postman + Playwright), SQL e CI no GitHub Actions
