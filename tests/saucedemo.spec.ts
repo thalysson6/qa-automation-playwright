@@ -50,4 +50,21 @@ test.describe('Sauce Demo — login e carrinho', () => {
     // voltou pra tela de login: o botão de entrar aparece de novo
     await expect(page.getByTestId('login-button')).toBeVisible();
   });
+
+  // Semana 3 — teste 5: tirar o item do carrinho
+  test('remover item do carrinho some com o contador', async ({ page }) => {
+    await fazerLogin(page, usuarioPadrao);
+    await expect(page).toHaveURL(/inventory\.html/);
+
+    // coloca o item no carrinho
+    await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
+    const contadorCarrinho = page.getByTestId('shopping-cart-badge');
+    await expect(contadorCarrinho).toHaveText('1');
+
+    // tira o item do carrinho
+    await page.getByTestId('remove-sauce-labs-bike-light').click();
+
+    // o contador some da tela
+    await expect(contadorCarrinho).toBeHidden();
+  });
 });
