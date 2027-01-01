@@ -67,4 +67,17 @@ test.describe('Sauce Demo — login e carrinho', () => {
     // o contador some da tela
     await expect(contadorCarrinho).toBeHidden();
   });
+
+  // Semana 3 — teste 6: ordenar produtos do mais barato pro mais caro
+  test('ordenar por menor preço mostra o item mais barato primeiro', async ({ page }) => {
+    await fazerLogin(page, usuarioPadrao);
+    await expect(page).toHaveURL(/inventory\.html/);
+
+    // escolhe "Price (low to high)" na caixinha de ordenação
+    await page.getByTestId('product-sort-container').selectOption('lohi');
+
+    // o primeiro produto da lista tem que ser o mais barato da loja
+    const primeiroProduto = page.locator('.inventory_item_name').first();
+    await expect(primeiroProduto).toHaveText('Sauce Labs Onesie');
+  });
 });
