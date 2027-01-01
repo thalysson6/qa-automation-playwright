@@ -1,26 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { usuarioPadrao, usuarioSenhaErrada } from './data/usuarios';
+import { fazerLogin } from './helpers/login';
 
-// Semana 1 — primeiros testes E2E no Sauce Demo (site público de treino)
-// Usuário de teste do site: standard_user / secret_sauce
+// Sauce Demo (site público de treino) — login e carrinho
+// Semana 1: primeiros testes. Semana 2: dados separados + função de login.
 
 test.describe('Sauce Demo — login e carrinho', () => {
   test('login válido abre a lista de produtos', async ({ page }) => {
-    await page.goto('/');
-
-    await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
+    await fazerLogin(page, usuarioPadrao);
 
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(page.getByText('Products')).toBeVisible();
   });
 
   test('login inválido mostra mensagem de erro', async ({ page }) => {
-    await page.goto('/');
-
-    await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('senha_errada');
-    await page.getByTestId('login-button').click();
+    await fazerLogin(page, usuarioSenhaErrada);
 
     const erro = page.getByTestId('error');
     await expect(erro).toBeVisible();
@@ -30,11 +24,7 @@ test.describe('Sauce Demo — login e carrinho', () => {
   });
 
   test('adicionar item ao carrinho atualiza o contador', async ({ page }) => {
-    await page.goto('/');
-
-    await page.getByTestId('username').fill('standard_user');
-    await page.getByTestId('password').fill('secret_sauce');
-    await page.getByTestId('login-button').click();
+    await fazerLogin(page, usuarioPadrao);
     await expect(page).toHaveURL(/inventory\.html/);
 
     await page.getByTestId('add-to-cart-sauce-labs-backpack').click();

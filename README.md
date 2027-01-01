@@ -41,6 +41,8 @@ npm run report
 ```
 tests/
   saucedemo.spec.ts    # testes de login e carrinho
+  data/usuarios.ts     # dados de teste (usuários) separados do código
+  helpers/login.ts     # função reutilizável de login
 playwright.config.ts   # configuração (baseURL, navegador, relatório)
 ```
 
