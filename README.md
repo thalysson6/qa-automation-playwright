@@ -54,7 +54,7 @@ playwright.config.ts   # configuração (baseURL, navegador, relatório)
 
 - [x] Semana 1 — ambiente, repositório e 3 primeiros testes
 - [x] Semana 2 — TypeScript essencial e refatoração
-- [ ] Semana 3 — seletores e asserções (+4 testes)
+- [x] Semana 3 — seletores e asserções (+4 testes)
 - [ ] Semana 4 — Page Objects e relatório
 - [ ] Semanas 5–8 — API (Postman + Playwright), SQL e CI no GitHub Actions
 - [ ] Semanas 9–12 — projeto de portfólio com cara de ERP, currículo e candidaturas
