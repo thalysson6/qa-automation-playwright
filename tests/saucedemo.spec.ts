@@ -27,7 +27,7 @@ test.describe('Sauce Demo — login e carrinho', () => {
     await fazerLogin(page, usuarioPadrao);
     await expect(page).toHaveURL(/inventory\.html/);
 
-    await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
+    await page.getByTestId('add-to-cart-sauce-labs-bike-light').click();
 
     const contadorCarrinho = page.getByTestId('shopping-cart-badge');
     await expect(contadorCarrinho).toBeVisible();
