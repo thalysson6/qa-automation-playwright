@@ -42,7 +42,10 @@ test.describe('Sauce Demo — login e carrinho', () => {
     // abre o menu (botão de 3 risquinhos, no canto esquerdo)
     await page.locator('#react-burger-menu-btn').click();
 
-    // espera o menu abrir e clica em "Logout"
+    // espera o menu abrir de verdade antes de clicar
+    // (sem essa espera, o teste às vezes clica com o menu ainda fechado)
+    await expect(page.locator('.bm-menu-wrap')).toHaveAttribute('aria-hidden', 'false');
+
     const botaoLogout = page.locator('#logout_sidebar_link');
     await expect(botaoLogout).toBeVisible();
     await botaoLogout.click();
