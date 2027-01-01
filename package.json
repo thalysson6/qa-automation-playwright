@@ -1,0 +1,15 @@
+{
+    "description": "Testes automatizados com Playwright + TypeScript \u2014 portf\u00f3lio de QA",
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^22.0.0"
+    },
+    "name": "qa-automation-playwright",
+    "scripts": {
+        "report": "playwright show-report",
+        "test": "playwright test",
+        "test:headed": "playwright test --headed",
+        "test:ui": "playwright test --ui"
+    },
+    "version": "1.0.0"
+}
